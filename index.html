@@ -2594,7 +2594,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
             <div class="mod-deck-info">
               <span class="mod-deck-chip"><span class="sb-live-dot"></span>Modul 4 &bull; Revenue &amp; Margin</span>
               <div class="mod-deck-title">Dashboard &amp; Kroscek Penjualan</div>
-              <div class="mod-deck-sub">Analisa trend omzet per kategori, perbandingan Penjualan vs HPP Mutasi, kroscek GL Piutang/Pelunasan, history harga jual &amp; master 11 relasi.</div>
+              <div class="mod-deck-sub">Analisa trend omzet per kategori, perbandingan Penjualan vs HPP Mutasi, kroscek GL Piutang/Pelunasan, history harga jual &amp; master 12 relasi.</div>
             </div>
             <div class="mod-deck-art" aria-hidden="true"><svg viewBox="0 0 180 72" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g class="hero-float-1">
@@ -2629,8 +2629,8 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <span class="st-body"><span class="st-title">History Harga Jual</span><span class="st-desc">Pivot per Barang, Customer, Bukti &amp; Bulan</span></span>
             </button>
             <button class="subtab st-purple" id="pjtab-mst" onclick="switchPenjualanTab('mst')" type="button">
-              <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="st-pill" id="cnt-pj-mst">11 PT</span></span>
-              <span class="st-body"><span class="st-title">Master Kategori &amp; 11 Relasi</span><span class="st-desc">Kata kunci barang &amp; daftar pihak berelasi</span></span>
+              <span class="st-top"><span class="st-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="st-pill" id="cnt-pj-mst">12 PT</span></span>
+              <span class="st-body"><span class="st-title">Master Kategori &amp; 12 Relasi</span><span class="st-desc">Kata kunci barang &amp; daftar pihak berelasi</span></span>
             </button>
           </div>
         </div>
@@ -2664,7 +2664,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <select class="sel" id="sdash-party" onchange="renderSalesDashboard()">
                 <option value="all">Semua Customer</option>
                 <option value="ketiga">Pihak Ketiga</option>
-                <option value="berelasi">Pihak Berelasi (11 PT)</option>
+                <option value="berelasi">Pihak Berelasi (12 PT)</option>
               </select>
             </div>
             <input class="inp inp-search" id="sdash-search" placeholder="Filter customer / invoice..." oninput="renderSalesDashboard()">
@@ -2964,7 +2964,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
         <div id="pj-view-mst" style="display:none;">
           <div class="toolbar">
             <button class="back-btn back-btn-sub js-nav-back" onclick="navigateBack()" title="Back ke halaman sebelumnya" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg><span>Back</span></button><span class="back-btn-sep"></span>
-            <strong style="color:var(--navy);font-size:12.5px;">Master Kategori Barang &amp; 11 Pihak Berelasi IKA</strong>
+            <strong style="color:var(--navy);font-size:12.5px;">Master Kategori Barang &amp; 12 Pihak Berelasi IKA</strong>
             <div class="spacer"></div>
             <button class="btn btn-outline btn-sm" onclick="refreshAllData()" type="button">Refresh</button>
           </div>
@@ -2973,7 +2973,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
             <div class="card-bd" id="sls-master-cat-body"></div>
           </div>
           <div class="card">
-            <div class="card-hd"><div class="card-title">Daftar 11 Pihak Berelasi IKA (Acuan Kroscek GL Piutang)</div></div>
+            <div class="card-hd"><div class="card-title">Daftar 12 Pihak Berelasi IKA (Acuan Kroscek GL Piutang)</div></div>
             <div class="card-bd" style="padding:0;">
               <div class="tbl-wrap" style="border:none;border-radius:0;max-height:360px;">
                 <table class="dt" id="sls-rel-tbl"></table>
@@ -3127,11 +3127,15 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
             <div class="fg fg-range" title="Pilih 1 bulan atau rentang beberapa bulan (mis. Januari s/d November)"><label>Periode:</label><select class="sel" id="hpp-month" onchange="syncMonthRange('hpp','from');state.hppPage=1;renderHPP()"></select><span class="fg-range-sep">s/d</span><select class="sel" id="hpp-month-to" onchange="syncMonthRange('hpp','to');state.hppPage=1;renderHPP()"></select></div>
             <div class="fg"><label>Filter Bukti:</label>
               <select class="sel" id="hpp-cat" onchange="state.hppPage=1;renderHPP()">
-                <option value="Produksi" selected>Produksi (FG26/GS26/PLT26)</option>
-                <option value="Potongan UPVC">Potongan UPVC (RFT-snd/)</option>
-                <option value="Transaksi Persediaan">Transaksi Persediaan (IN...)</option>
-                <option value="Pembelian">Pembelian (PO/BPB/Lainnya)</option>
-                <option value="ALL">Semua Kategori</option>
+                <option value="ALL" selected>Semua Kategori IKA (Qty In &amp; Nilai In)</option>
+                <option value="Produksi">Produksi (PR / FG / GS / PLT)</option>
+                <option value="RM-CTG">Kategori IKA: RM-CTG</option>
+                <option value="RM-DUS">Kategori IKA: RM-DUS</option>
+                <option value="FOIL">Kategori IKA: FOIL</option>
+                <option value="RM-DRUM">Kategori IKA: RM-DRUM</option>
+                <option value="GODIA">Kategori IKA: GODIA</option>
+                <option value="SEALANT">Kategori IKA: SEALANT</option>
+                <option value="Lainnya">Kategori IKA: Lainnya</option>
               </select>
             </div>
             <label class="chk-lbl"><input type="checkbox" id="hpp-inc-sun" onchange="state.hppPage=1;renderHPP()"> + SUN26/ ke Produksi</label>
@@ -3180,7 +3184,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               </select>
             </div>
             <div class="fg"><label>No. Bukti:</label>
-              <input class="inp" id="fp-filter-bukti" list="fp-bukti-list" placeholder="Filter No. Bukti (mis. FG-26/010001, SUN26)..." style="min-width:190px;" oninput="state.fpPage=1;renderFormulaProduksi()">
+              <input class="inp" id="fp-filter-bukti" list="fp-bukti-list" placeholder="Filter No. Bukti (mis. PR-..., FG-26/..., SUN26)..." style="min-width:190px;" oninput="state.fpPage=1;renderFormulaProduksi()">
               <datalist id="fp-bukti-list"></datalist>
             </div>
             <div class="fg"><label>Status:</label>
@@ -3242,7 +3246,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
             </div>
             <div class="fg"><label>Kode Produksi:</label>
               <select class="sel" id="afp-line" onchange="state.afpPage=1;populateAFPFilterOptions();renderAnalisaFormula()">
-                <option value="all" selected>Semua (FG / SUN / PLT)</option>
+                <option value="all" selected>Semua (PR / FG / SUN / PLT)</option>
                 <option value="FG">FG (Cellulose Fibre)</option>
                 <option value="SUN">SUN (Sunsulate)</option>
                 <option value="PLT">PLT (Pelet)</option>
@@ -4151,7 +4155,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <select class="sel" id="ar-cat" onchange="renderPiutang()">
                 <option value="all" selected>Semua (Ketiga &amp; Berelasi)</option>
                 <option value="Pihak Ketiga">Pihak Ketiga</option>
-                <option value="Pihak Berelasi">Pihak Berelasi (11 PT)</option>
+                <option value="Pihak Berelasi">Pihak Berelasi (12 PT)</option>
               </select>
             </div>
             <div class="fg"><label>Tampilan:</label>
@@ -4193,7 +4197,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <select class="sel" id="ar-kc-cat" onchange="state.arKcPage=1;populateARKartuCustDropdown();renderPiutang()">
                 <option value="all" selected>Semua (Ketiga &amp; Berelasi)</option>
                 <option value="Pihak Ketiga">Pihak Ketiga</option>
-                <option value="Pihak Berelasi">Pihak Berelasi (11 PT)</option>
+                <option value="Pihak Berelasi">Pihak Berelasi (12 PT)</option>
               </select>
             </div>
             <div class="fg"><label>Customer:</label>
@@ -4267,7 +4271,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
             <div class="mod-deck-info">
               <span class="mod-deck-chip"><span class="sb-live-dot"></span>Modul 11 &bull; Accounts Payable (AP)</span>
               <div class="mod-deck-title">Modul Hutang &mdash; List Hutang (dari Kartu Supplier) &amp; Rekonsiliasi GL</div>
-              <div class="mod-deck-sub">List Hutang disusun otomatis dari <strong>Kartu Supplier</strong> (termasuk <strong>Saldo Awal</strong> per supplier &amp; rekonsiliasi 100% ke Saldo Akhir Kartu Supplier), terpisah kategori Pihak Ketiga &amp; Pihak Berelasi (11 Afiliasi), serta analisa vs GL Hutang Dagang (211 &amp; 212001).</div>
+              <div class="mod-deck-sub">List Hutang disusun otomatis dari <strong>Kartu Supplier</strong> (termasuk <strong>Saldo Awal</strong> per supplier &amp; rekonsiliasi 100% ke Saldo Akhir Kartu Supplier), terpisah kategori Pihak Ketiga &amp; Pihak Berelasi (12 Afiliasi), serta analisa vs GL Hutang Dagang (211 &amp; 212001).</div>
             </div>
             <div class="mod-deck-art" aria-hidden="true"><svg viewBox="0 0 180 72" fill="none" xmlns="http://www.w3.org/2000/svg">
   <g class="hero-float-1">
@@ -4311,7 +4315,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <select class="sel" id="ap-cat" onchange="renderHutang()">
                 <option value="all" selected>Semua (Ketiga &amp; Berelasi)</option>
                 <option value="Pihak Ketiga">Pihak Ketiga</option>
-                <option value="Pihak Berelasi">Pihak Berelasi (11 PT)</option>
+                <option value="Pihak Berelasi">Pihak Berelasi (12 PT)</option>
               </select>
             </div>
             <div class="fg"><label>Mata Uang:</label>
@@ -4360,7 +4364,7 @@ th.ctr .cf-th-wrap{justify-content:center;width:100%;}
               <select class="sel" id="ap-kc-cat" onchange="state.apKcPage=1;populateAPKartuSupDropdown();renderHutang()">
                 <option value="all" selected>Semua (Ketiga &amp; Berelasi)</option>
                 <option value="Pihak Ketiga">Pihak Ketiga</option>
-                <option value="Pihak Berelasi">Pihak Berelasi (11 PT)</option>
+                <option value="Pihak Berelasi">Pihak Berelasi (12 PT)</option>
               </select>
             </div>
             <div class="fg"><label>Supplier:</label>
@@ -4695,7 +4699,7 @@ function setMonthRange(pfx, fromVal, toVal){
 window.setMonthRange = setMonthRange;
 
 var RELATED_PARTIES = [
-  { code:"IKA",     full:"PT INDO KARYA ANUGERAH",     tokens:["INDOCHEM CIPTA MANDIRI"], abbr:"IKA" },
+  { code:"ICM",     full:"PT INDOCHEM CIPTA MANDIRI",     tokens:["INDOCHEM CIPTA MANDIRI"], abbr:"ICM" },
   { code:"MFG",     full:"PT MULTI FORINDO GRACIA",       tokens:["MULTI FORINDO GRACIA"],   abbr:"MFG" },
   { code:"MBG",     full:"PT MITRA BANGUN GRAHA",         tokens:["MITRA BANGUN GRAHA"],     abbr:"MBG" },
   { code:"IKA",     full:"PT INDO KARYA ANUGERAH",        tokens:["INDO KARYA ANUGERAH"],    abbr:"IKA" },
@@ -4703,7 +4707,7 @@ var RELATED_PARTIES = [
   { code:"GTP",     full:"PT GEASINDO TEKNIK PRIMA",      tokens:["GEASINDO TEKNIK PRIMA"],  abbr:"GTP" },
   { code:"GTPutra", full:"PT GEASINDO TEKNIK PUTRA",      tokens:["GEASINDO TEKNIK PUTRA"],  abbr:"GTPUTRA" },
   { code:"KPI",     full:"PT KARYA PLASTICS INDONESIA",   tokens:["KARYA PLASTICS INDONESIA","KARYA PLASTIK INDONESIA"],abbr:"KPI" },
-  { code:"IKA",     full:"PT INDO KARYA ANUGERAH", tokens:["INDO KARYA ANUGERAH"],abbr:"IKA" },
+  { code:"NII",     full:"PT NATURAL INSULATION INDONESIA", tokens:["NATURAL INSULATION INDONESIA"], abbr:"NII" },
   { code:"KLP",     full:"PT KARYA LOGISTICS PRIMA",      tokens:["KARYA LOGISTICS PRIMA","KARYA LOGISTIK PRIMA","KARYA LOGISTIC PRIMA"],  abbr:"KLP" },
   { code:"TPI",     full:"PT TRIGATRA PERSADA INDONESIA", tokens:["TRIGATRA PERSADA INDONESIA"],abbr:"TPI" },
   { code:"PXA",     full:"PT PRIMA XINBANG ALUMINDO",     tokens:["PRIMA XINBANG ALUMINDO"], abbr:"PXA" }
@@ -5468,20 +5472,26 @@ function parseMutasiRows(rows){
     if(jLow.indexOf("nama gudang") >= 0 || jLow.indexOf("-----penerimaan-----") >= 0 || jLow.indexOf("-----saldo awal-----") >= 0 || jLow.indexOf("mutasi qty") >= 0){
       isERP = true;
     }
-    if(!foundErpHeader && jLow.indexOf("kode barang") >= 0 && jLow.indexOf("tanggal") >= 0 && jLow.indexOf("no. bukti") >= 0){
+    var qColsCand = [], nColsCand = [];
+    for(var hc0 = 0; hc0 < r0.length; hc0++){
+      var h0 = String(r0[hc0] || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if(h0 === "qty" || h0.indexOf("qty ") === 0) qColsCand.push(hc0);
+      else if(h0 === "nilai" || h0.indexOf("nilai ") === 0) nColsCand.push(hc0);
+    }
+    if(!foundErpHeader && ((jLow.indexOf("kode barang") >= 0 && (jLow.indexOf("tanggal") >= 0 || jLow.indexOf("tgl") >= 0) && (jLow.indexOf("no. bukti") >= 0 || jLow.indexOf("no bukti") >= 0)) || (qColsCand.length >= 3 && nColsCand.length >= 3))){
       var qtyCols = [], nilCols = [];
       for(var hc = 0; hc < r0.length; hc++){
         var h = String(r0[hc] || "").replace(/\s+/g, " ").trim().toLowerCase();
         if(!h) continue;
         if(h === "no." || h === "no") erpCols.no = hc;
-        else if(h === "tanggal" || h === "tgl") erpCols.tgl = hc;
-        else if(h.indexOf("no. bukti") >= 0 || h === "no bukti") erpCols.bukti = hc;
-        else if(h.indexOf("kode barang") >= 0) erpCols.kode = hc;
-        else if(h === "keterangan" || h.indexOf("nama barang") >= 0) erpCols.nama = hc;
+        else if(h === "tanggal" || h === "tgl" || h === "tgl.") erpCols.tgl = hc;
+        else if(h.indexOf("no. bukti") >= 0 || h.indexOf("no bukti") >= 0 || h.indexOf("bukti") >= 0) erpCols.bukti = hc;
+        else if(h.indexOf("kode barang") >= 0 || h === "kode item" || h === "kode") erpCols.kode = hc;
+        else if(h === "keterangan" || h.indexOf("nama barang") >= 0 || h === "nama item") erpCols.nama = hc;
         else if(h.indexOf("harga pokok") >= 0) erpCols.hpp = hc;
-        else if(h === "sat" || h === "satuan") erpCols.sat = hc;
-        else if(h === "qty") qtyCols.push(hc);
-        else if(h === "nilai") nilCols.push(hc);
+        else if(h === "sat" || h === "satuan" || h === "unit") erpCols.sat = hc;
+        else if(h === "qty" || h.indexOf("qty ") === 0) qtyCols.push(hc);
+        else if(h === "nilai" || h.indexOf("nilai ") === 0) nilCols.push(hc);
       }
       if(qtyCols.length >= 4 && nilCols.length >= 4){
         erpCols.qtyAwal  = qtyCols[0]; erpCols.nilAwal  = nilCols[0];
@@ -5492,9 +5502,32 @@ function parseMutasiRows(rows){
         erpCols.qtyAwal  = qtyCols[0]; erpCols.nilAwal  = nilCols[0];
         erpCols.qtyIn    = qtyCols[1]; erpCols.nilIn    = nilCols[1];
         erpCols.qtyOut   = qtyCols[2]; erpCols.nilOut   = nilCols[2];
+      } else if(qtyCols.length === 2 && nilCols.length === 2){
+        erpCols.qtyIn    = qtyCols[0]; erpCols.nilIn    = nilCols[0];
+        erpCols.qtyOut   = qtyCols[1]; erpCols.nilOut   = nilCols[1];
       }
       foundErpHeader = true;
       isERP = true;
+    }
+  }
+
+  // Fallback column layout detection if header row had non-standard labels
+  if(isERP && !foundErpHeader){
+    var unitRe = /^(?:KG|GR|G|MG|TON|LBR|LB|M|M2|M3|METER|ROLL|ROL|RL|BAG|SAK|ZAK|PCS|PC|BH|BUAH|UNIT|SET|DRUM|DRM|DUS|BOX|CTN|PAIL|PL|KALENG|KLG|LTR|L|BOTOL|BTL|CAN|SHEET|SHT|PACK|PK|LEMBAR)$/i;
+    for(var dScan = 0; dScan < Math.min(rows.length, 400); dScan++){
+      var dr = rows[dScan];
+      if(!dr || dr.length < 12) continue;
+      if(!parseDateFlex(dr[1])) continue;
+      if(dr.length > 7 && unitRe.test(String(dr[7] || "").trim())){
+        erpCols.sat = 7; erpCols.qtyAwal = 8; erpCols.nilAwal = 9;
+        erpCols.qtyIn = 10; erpCols.nilIn = 11; erpCols.qtyOut = 12; erpCols.nilOut = 13;
+        if(dr.length > 14) erpCols.qtyAkhir = 14;
+      } else if(dr.length > 6 && unitRe.test(String(dr[6] || "").trim())){
+        erpCols.sat = 6; erpCols.qtyAwal = 7; erpCols.nilAwal = 8;
+        erpCols.qtyIn = 9; erpCols.nilIn = 10; erpCols.qtyOut = 11; erpCols.nilOut = 12;
+        if(dr.length > 13) erpCols.qtyAkhir = 13;
+      }
+      break;
     }
   }
 
@@ -5513,51 +5546,68 @@ function parseMutasiRows(rows){
     var saMonth = periodStartDt ? periodStartDt.m : 1;
     var saIso = periodStartDt ? periodStartDt.iso : (pad4(saYear) + "-01-01");
 
+    var cNoIdx  = (erpCols.no >= 0) ? erpCols.no : 0;
+    var cTglIdx = (erpCols.tgl >= 0) ? erpCols.tgl : 1;
+    var cBktIdx = (erpCols.bukti >= 0) ? erpCols.bukti : 2;
+    var cKdIdx  = (erpCols.kode >= 0) ? erpCols.kode : 4;
+    var cNmIdx  = (erpCols.nama >= 0) ? erpCols.nama : 5;
+
     var curGdg = "";
     var curKodeBrg = "";
     var curNamaBrg = "";
     for(var i = 0; i < rows.length; i++){
       var r = rows[i];
       if(!r || r.length < 4) continue;
-      var c0 = String(r[0] !== undefined ? r[0] : "").trim();
+      var c0 = String(r[cNoIdx] !== undefined ? r[cNoIdx] : (r[0] || "")).trim();
       var c0Low = c0.toLowerCase();
-      if(c0Low.indexOf("nama gudang") === 0 || c0Low.indexOf("gudang") === 0){
+      if(c0Low.indexOf("nama gudang") === 0 || c0Low.indexOf("gudang") === 0 || String(r[0] || "").trim().toLowerCase().indexOf("nama gudang") === 0){
         curGdg = String(r[2] || r[1] || r[3] || "").trim();
         continue;
       }
-      var c1 = String(r[1] !== undefined ? r[1] : "").trim();
+      var c1 = String(r[cTglIdx] !== undefined ? r[cTglIdx] : (r[1] || "")).trim();
       var c1Low = c1.toLowerCase();
-      var c2 = String(r[2] !== undefined ? r[2] : "").trim();
+      var c2 = String(r[cBktIdx] !== undefined ? r[cBktIdx] : (r[2] || "")).trim();
       var c2Low = c2.toLowerCase();
-      var c4 = String(r[4] !== undefined ? r[4] : "").trim();
+      var cKdCell = String(r[cKdIdx] !== undefined ? r[cKdIdx] : "").trim();
+      var cNmCell = String(r[cNmIdx] !== undefined ? r[cNmIdx] : "").trim();
+      var c4 = cKdCell || String(r[4] !== undefined ? r[4] : "").trim();
 
       if(c0Low.indexOf("subtotal") >= 0 || c0Low.indexOf("grand total") >= 0 ||
          c1Low.indexOf("subtotal") >= 0 || c1Low.indexOf("grand total") >= 0 ||
          c0Low === "no." || c1Low === "no item" || c1Low === "no. item" || c1Low === "tanggal" ||
          c2Low === "no. bukti" || c2Low === "no bukti") continue;
 
-      var dt = parseDateFlex(r[1]);
+      var dt = parseDateFlex(r[cTglIdx]) || parseDateFlex(r[1]);
       var c0Clean = c0.replace(/\.$/, "");
       var isRowNum = /^\d+$/.test(c0Clean);
 
-      // Baris header item blok mutasi: col 0 kosong, col 1 berisi Kode Barang (bukan tanggal), col 4 berisi Nama Barang
+      // Baris header item blok mutasi: col 0 kosong, col 1 berisi Kode Barang (bukan tanggal), col 4/5 berisi Nama Barang
       if(!c0 && !dt && c1 && c1Low !== "no item" && c1Low !== "no. item" && c1Low !== "tanggal"){
         curKodeBrg = c1;
-        curNamaBrg = c4 || c1;
+        curNamaBrg = cNmCell || c4 || c1;
         continue;
       }
 
-      var qtyAwal  = r.length > 7  ? parseNum(r[7])  : 0;
-      var nilAwal  = r.length > 8  ? parseNum(r[8])  : 0;
-      var qtyIn    = r.length > 9  ? parseNum(r[9])  : 0;
-      var nilIn    = r.length > 10 ? parseNum(r[10]) : 0;
-      var qtyOut   = r.length > 11 ? parseNum(r[11]) : 0;
-      var nilOut   = r.length > 12 ? parseNum(r[12]) : 0;
-      var qtyAkhir = r.length > 13 ? parseNum(r[13]) : 0;
-      var sat      = r.length > 6  ? String(r[6] || "").trim() : "";
+      var qAwC  = erpCols.qtyAwal;
+      var nAwC  = erpCols.nilAwal;
+      var qInC  = erpCols.qtyIn;
+      var nInC  = erpCols.nilIn;
+      var qOutC = erpCols.qtyOut;
+      var nOutC = erpCols.nilOut;
+      var qAkhC = erpCols.qtyAkhir;
+      var satC  = erpCols.sat;
 
-      var kodeFinal = curKodeBrg || c4;
-      var namaFinal = curNamaBrg || c4 || kodeFinal;
+      var qtyAwal  = (qAwC >= 0 && r.length > qAwC)   ? parseNum(r[qAwC])  : 0;
+      var nilAwal  = (nAwC >= 0 && r.length > nAwC)   ? parseNum(r[nAwC])  : 0;
+      var qtyIn    = (qInC >= 0 && r.length > qInC)   ? parseNum(r[qInC])  : 0;
+      var nilIn    = (nInC >= 0 && r.length > nInC)   ? parseNum(r[nInC])  : 0;
+      var qtyOut   = (qOutC >= 0 && r.length > qOutC) ? parseNum(r[qOutC]) : 0;
+      var nilOut   = (nOutC >= 0 && r.length > nOutC) ? parseNum(r[nOutC]) : 0;
+      var qtyAkhir = (qAkhC >= 0 && r.length > qAkhC) ? parseNum(r[qAkhC]) : 0;
+      var sat      = (satC >= 0 && r.length > satC)   ? String(r[satC] || "").trim() : "";
+
+      var kodeFinal = curKodeBrg || cKdCell || c4;
+      var namaFinal = curNamaBrg || cNmCell || c4 || kodeFinal;
       if(!kodeFinal && !namaFinal) continue;
 
       if(!dt){
@@ -5851,9 +5901,9 @@ function extractProdVoucherFromRow(rw){
     // Pattern 1: Labelled voucher e.g. "No. Bukti : SUN26/010001"
     var mLbl = s.match(/(?:NO\.?\s*(?:BUKTI|PROD(?:UKSI)?|WO|SPK|TRANS(?:AKSI)?|DOK(?:UMEN)?))\s*[:=#]\s*([A-Z0-9][A-Z0-9\-\/\.]{4,})/i);
     if(mLbl && !isPlaceholderProdBukti(mLbl[1])) return mLbl[1].trim();
-    // Pattern 2: Standalone ERP IKA production voucher token
+    // Pattern 2: Standalone ERP IKA production voucher token (including PR...)
     var u = s.toUpperCase();
-    if(/^(?:IN[BJR][\-_])?(?:FG-?\d{2}|GS-?\d{2}|PLT-?\d{2}|SUN\d{2}|RFT-[A-Z]{2,5})\/\d{2,6}(?:\/\d{2,5}[A-Z]?)?[A-Z]?$/.test(u)){
+    if(/^(?:IN[BJR][\-_])?(?:PR[A-Z0-9\-_]*|FG-?\d{2}|GS-?\d{2}|PLT-?\d{2}|SUN\d{2}|RFT-[A-Z]{2,5})\/\d{2,6}(?:\/\d{2,5}[A-Z]?)?[A-Z]?$/.test(u)){
       return s;
     }
   }
@@ -5905,7 +5955,7 @@ function parseProductionReportRows(rows, kind){
         if(tmp.keterangan === undefined) tmp.keterangan = c;
       }
     }
-    if(score >= 5 && (tmp.namaBarang !== undefined || tmp.kodeBarang !== undefined) && tmp.qty !== undefined){
+    if(score >= 3 && (tmp.namaBarang !== undefined || tmp.kodeBarang !== undefined) && tmp.qty !== undefined){
       hdrIdx = i;
       cm = Object.assign(cm, tmp);
       break;
@@ -5915,14 +5965,19 @@ function parseProductionReportRows(rows, kind){
   // Fallback for ERP Mutasi-style hierarchical reports if user uploads a Mutasi-formatted export directly
   if(hdrIdx < 0){
     var looksMutasi = false;
-    for(var k = 0; k < Math.min(25, rows.length); k++){
-      if(rows[k] && rows[k].join(" ").toLowerCase().indexOf("nama gudang") >= 0){ looksMutasi = true; break; }
+    for(var k = 0; k < Math.min(40, rows.length); k++){
+      if(!rows[k]) continue;
+      var kl = rows[k].join(" ").toLowerCase();
+      if(kl.indexOf("nama gudang") >= 0 || kl.indexOf("mutasi qty") >= 0 || (kl.indexOf("kode barang") >= 0 && kl.indexOf("no. bukti") >= 0)){
+        looksMutasi = true; break;
+      }
     }
     if(looksMutasi){
       var mutParsed = parseMutasiRows(rows);
       var conv = [];
       for(var mi = 0; mi < mutParsed.length; mi++){
         var mr = mutParsed[mi];
+        if(isMutasiSaldoAwalRow(mr)) continue;
         var qv = isBB ? Math.abs(mr.qtyOut) : mr.qtyIn;
         var nv = isBB ? Math.abs(mr.nilaiOut) : mr.nilaiIn;
         if(qv <= 0) continue;
@@ -5935,6 +5990,53 @@ function parseProductionReportRows(rows, kind){
       }
       if(conv.length > 0) return conv;
     }
+    // Last-resort positional scan for flat/semi-structured BJ/BB rows with date + item + positive qty
+    var posOut = [];
+    var pCurB = "", pCurT = null, pCurG = "";
+    for(var pr = 0; pr < rows.length; pr++){
+      var rwp = rows[pr];
+      if(!rwp || rwp.length < 3) continue;
+      var rj = rwp.join(" ").toLowerCase();
+      if(rj.indexOf("grand total") >= 0 || rj.indexOf("subtotal") >= 0) continue;
+      var vch = extractProdVoucherFromRow(rwp);
+      if(vch) pCurB = vch;
+      var dtp = null;
+      for(var pc = 0; pc < Math.min(6, rwp.length); pc++){
+        var td = parseDateFlex(rwp[pc]);
+        if(td){ dtp = td; pCurT = td; break; }
+      }
+      var numCols = [];
+      var txtCols = [];
+      for(var cc2 = 0; cc2 < rwp.length; cc2++){
+        var rawV = rwp[cc2];
+        if(rawV === "" || rawV === null || rawV === undefined) continue;
+        var sv = String(rawV).trim();
+        if(!sv || parseDateFlex(rawV)) continue;
+        if(/^[-(]?\d[\d.,\s]*\)?$/.test(sv)){
+          var pn = Math.abs(parseNum(rawV));
+          if(pn > 0) numCols.push(pn);
+        } else if(sv.length >= 2 && !isPlaceholderProdBukti(sv)){
+          txtCols.push(sv);
+        }
+      }
+      if(txtCols.length >= 1 && numCols.length >= 1){
+        var nmP = txtCols.length >= 2 ? txtCols[txtCols.length - 1] : txtCols[0];
+        var kdP = txtCols[0];
+        var qP = numCols[0];
+        var nP = numCols.length >= 2 ? numCols[numCols.length - 1] : 0;
+        if(qP > 0 && nmP){
+          var dtP = dtp || pCurT || { y: new Date().getFullYear(), m: 1, d: 1, iso: new Date().getFullYear() + "-01-01" };
+          var nbP = vch || pCurB || ("PROD-" + dtP.iso + "-" + (pr + 1));
+          posOut.push({
+            tanggal: dtP.iso, tahun: dtP.y, bulan: dtP.m,
+            noBukti: nbP, batchKey: normalizeProdBatchKey(nbP) || nbP.toUpperCase(),
+            gudang: pCurG, kodeBarang: kdP, namaBarang: nmP, sat: "",
+            qty: qP, harga: nP > 0 && qP > 0 ? nP / qP : 0, nilai: nP, keterangan: ""
+          });
+        }
+      }
+    }
+    if(posOut.length > 0) return posOut;
     throw new Error("Header kolom " + (isBB ? "Laporan Keluar Bahan Baku" : "Laporan Produksi Barang Jadi") + " tidak dikenali. Pastikan tersedia kolom No. Bukti, Tanggal, Kode/Nama Barang, dan Qty.");
   }
 
@@ -6396,7 +6498,7 @@ function getFormulaSourceData(){
         var mr = state.mutasiData[m];
         if(mr.qtyIn <= 0) continue;
         var mnb = (mr.noBukti || "").trim().toUpperCase();
-        if(mnb.indexOf("INJ-") !== 0 && mnb.indexOf("INR-") !== 0) continue;
+        if(mnb.indexOf("INJ-") !== 0 && mnb.indexOf("INR-") !== 0 && classifyMutasiBukti(mnb, true) !== "Produksi") continue;
         var cleanNb = normalizeProdBatchKey(mnb);
         var qR = Math.round(mr.qtyIn * 100);
         var kEx = mr.tanggal + "|" + (mr.namaBarang || "").trim().toUpperCase() + "|" + qR;
@@ -6476,7 +6578,7 @@ function getFormulaSourceData(){
           kodeBarang: mm.kodeBarang, namaBarang: mm.namaBarang, sat: mm.sat,
           qty: q1, harga: q1 > 0 ? n1 / q1 : 0, nilai: n1, keterangan: "Dari Mutasi INB"
         });
-      } else if((nbU.indexOf("INJ-") === 0 || nbU.indexOf("INR-") === 0) && mm.qtyIn > 0){
+      } else if((nbU.indexOf("INJ-") === 0 || nbU.indexOf("INR-") === 0 || classifyMutasiBukti(nbU, true) === "Produksi") && mm.qtyIn > 0){
         bjM.push({
           tanggal: mm.tanggal, tahun: mm.tahun, bulan: mm.bulan, noBukti: mm.noBukti,
           batchKey: normalizeProdBatchKey(mm.noBukti), gudang: mm.gudang,
@@ -7377,6 +7479,7 @@ window.exportFormulaExcel = function(){
 /* ==================== ENGINE 6B: ANALISA FORMULA PRODUKSI (FG/SUN/PLT — QTY IN BIRU, QTY OUT MERAH, SUBTOTAL @ = NILAI KELUAR / QTY JADI) ==================== */
 function detectAFPProdCode(batchKey){
   var u = String(batchKey || "").trim().toUpperCase();
+  if(/^PR(?:[^A-Z]|$)/.test(u)) return "PR";
   if(u.indexOf("FG") === 0) return "FG";
   if(u.indexOf("SUN") === 0) return "SUN";
   if(u.indexOf("PLT") === 0) return "PLT";
@@ -7384,6 +7487,7 @@ function detectAFPProdCode(batchKey){
 }
 
 function getAFPCodeLabel(code){
+  if(code === "PR") return "PR • Produksi IKA";
   if(code === "FG") return "FG • Cellulose Fibre";
   if(code === "SUN") return "SUN • Sunsulate";
   if(code === "PLT") return "PLT • Pelet";
@@ -7396,7 +7500,7 @@ function buildMutasiOutCostIndex(){
     var m = state.mutasiData[i];
     if(m.qtyOut === 0 && m.nilaiOut === 0) continue;
     var nb = (m.noBukti || "").trim().toUpperCase();
-    if(nb.indexOf("INB-") !== 0) continue;
+    if(nb.indexOf("INB-") !== 0 && classifyMutasiBukti(nb, true) !== "Produksi") continue;
     var k = normalizeProdBatchKey(nb);
     if(!k || !detectAFPProdCode(k)) continue;
     var q = Math.abs(m.qtyOut);
@@ -8734,7 +8838,8 @@ function isPiutangAcctMatch(rp, namaAkun, kodeAkun){
 
 function classifyMutasiBukti(noBukti, incSun){
   var u = String(noBukti || "").toUpperCase().trim();
-  if(/(FG-?26\/|GS-?26\/|PLT-?26\/|INJ-?FG|INJ-?GS|INJ-?PLT|INJ-?PRT)/.test(u)) return "Produksi";
+  if(/^(?:IN[BJR][\-_])?PR(?:[^A-Z]|$)/.test(u) || /(?:^|[\/_-])PR[-\/\d]/.test(u)) return "Produksi";
+  if(/(FG-?26\/|GS-?26\/|PLT-?26\/|INJ-?FG|INJ-?GS|INJ-?PLT|INJ-?PRT|INJ-?PR)/.test(u)) return "Produksi";
   if(incSun && (u.indexOf("SUN26/") >= 0 || u.indexOf("INJ-SUN") >= 0)) return "Produksi";
   if(u.indexOf("RFT-SND/") >= 0 || u.indexOf("INR-") === 0) return "Potongan UPVC";
   if(u.indexOf("IN") === 0) return "Transaksi Persediaan";
@@ -9340,11 +9445,16 @@ function runSalesCrossCheck(){
       penjSt = "ok"; penjTxt = "Bonus / Rp 0";
     }
 
+    // Detect Online Marketplace Invoice (kode IKAOL -> langsung masuk saldo marketplace, tanpa GL Piutang & Pelunasan)
+    var isOnlineIKAOL = (nbU.indexOf("IKAOL") >= 0);
+
     // 2. GL PIUTANG CHECK (SISI DEBIT 113xxx — GJ allocation runs right after loop per unique invoice!)
-    var expPiut = rp ? ("Piutang Berelasi - PT " + rp.code) : "Piutang Dagang - Pihak Ketiga";
+    var expPiut = isOnlineIKAOL ? "Transaksi Online (IKAOL - Saldo Marketplace)" : (rp ? ("Piutang Berelasi - PT " + rp.code) : "Piutang Dagang - Pihak Ketiga");
     var piutSt = "missing", piutTxt = "Belum di GL", piutGJ = [];
     if(!hasGL){
       piutSt = "out"; piutTxt = "GL belum diupload";
+    } else if(isOnlineIKAOL && (!gl113[nbU] || gl113[nbU].length === 0)){
+      piutSt = "ok"; piutTxt = "Transaksi Online (IKAOL — Non-Piutang)";
     } else if(gl113[nbU] && gl113[nbU].length > 0){
       var list113 = gl113[nbU];
       var matched113 = false;
@@ -9388,6 +9498,9 @@ function runSalesCrossCheck(){
       pelunSt = "out"; pelunTxt = "GL belum diupload";
     } else if(!inGLRange){
       pelunSt = "out"; pelunTxt = "Di luar periode GL";
+    } else if(isOnlineIKAOL){
+      pelunSt = "ok"; pelunTxt = "Transaksi Online (IKAOL — Saldo Marketplace)";
+      pelunTip = "Invoice kode IKAOL adalah transaksi online marketplace sehingga tidak melalui GL Piutang / Pelunasan 113xxx.";
     } else if(r.jumlah === 0){
       pelunSt = "ok"; pelunTxt = "Rp 0 / Non-Piutang";
     } else {
@@ -9667,6 +9780,7 @@ function computeHPPData(yearVal, monthVal, catFilter, incSun, onlyAnom, threshPc
   var raw = state.mutasiData;
   var itemsMap = {};
   var sq = (searchQ || "").toLowerCase().trim();
+  var ikaCats = ["RM-CTG","RM-DUS","FOIL","RM-DRUM","GODIA","SEALANT","Lainnya"];
 
   for(var i = 0; i < raw.length; i++){
     var r = raw[i];
@@ -9675,23 +9789,28 @@ function computeHPPData(yearVal, monthVal, catFilter, incSun, onlyAnom, threshPc
     if(qProd <= 0) continue;
     if(yearVal !== "all" && String(r.tahun) !== yearVal) continue;
     var nbUp = String(r.noBukti || "").toUpperCase().trim();
-    var cat = classifyMutasiBukti(nbUp, incSun);
-    if(catFilter !== "ALL" && cat !== catFilter){
-      if(!(catFilter === "Produksi" && (
-        nbUp.indexOf("INJ") === 0 ||
-        nbUp.indexOf("INR-") === 0 ||
-        nbUp.indexOf("FG") >= 0 ||
-        nbUp.indexOf("PLT") >= 0 ||
-        nbUp.indexOf("PRT") >= 0 ||
-        cat !== "Pembelian"
-      ))) continue;
+    var mutType = classifyMutasiBukti(nbUp, incSun);
+    var ikaCat = classifyItemICM(r.kodeBarang, r.namaBarang, r.sat);
+
+    if(catFilter && catFilter !== "ALL"){
+      if(ikaCats.indexOf(catFilter) >= 0){
+        if(ikaCat !== catFilter) continue;
+      } else if(mutType !== catFilter){
+        if(!(catFilter === "Produksi" && (
+          /^(?:IN[BJR][\-_])?PR(?:[^A-Z]|$)/.test(nbUp) ||
+          /(?:^|[\/_-])PR[-\/\d]/.test(nbUp) ||
+          nbUp.indexOf("INJ") === 0 ||
+          /(?:^|[\/_-])(FG|GS|PLT|PRT)[-_\/\d]/.test(nbUp) ||
+          (incSun && (nbUp.indexOf("SUN") === 0 || nbUp.indexOf("INJ-SUN") >= 0))
+        ))) continue;
+      }
     }
 
     var nilProd = parseNum(r.nilaiIn);
     var hpp = qProd > 0 ? (nilProd / qProd) : 0;
     var namaBrgIn = String(r.namaBarang || r.kodeBarang || "(Tanpa Nama)").trim() || "(Tanpa Nama)";
-    var itemKey = namaBrgIn;
-    if(!itemsMap[itemKey]) itemsMap[itemKey] = { nama: itemKey, batches: [] };
+    var itemKey = ikaCat + "||" + namaBrgIn;
+    if(!itemsMap[itemKey]) itemsMap[itemKey] = { nama: namaBrgIn, kode: r.kodeBarang || "", ikaCat: ikaCat, batches: [] };
     itemsMap[itemKey].batches.push({
       tanggal: r.tanggal,
       bulan: r.bulan,
@@ -9699,7 +9818,8 @@ function computeHPPData(yearVal, monthVal, catFilter, incSun, onlyAnom, threshPc
       qtyIn: qProd,
       nilaiIn: nilProd,
       hpp: hpp,
-      cat: cat,
+      cat: mutType,
+      ikaCat: ikaCat,
       gudang: r.gudang
     });
   }
@@ -9766,10 +9886,15 @@ function computeHPPData(yearVal, monthVal, catFilter, incSun, onlyAnom, threshPc
       for(var m = 1; m <= 12; m++){
         if(monthCnts[m]) monthAvgs[m] = monthSums[m] / monthCnts[m];
       }
+      var grpNil = 0;
+      for(var fn0 = 0; fn0 < filteredBatches.length; fn0++) grpNil += (filteredBatches[fn0].nilaiIn || 0);
       groups.push({
         nama: grp.nama,
+        kode: grp.kode || "",
+        ikaCat: grp.ikaCat || "Lainnya",
         batches: filteredBatches,
         totalQty: grpQty,
+        totalNilai: grpNil,
         avgHpp: grpSumHpp / filteredBatches.length,
         monthAvgs: monthAvgs,
         hasAnom: grpHasAnom
@@ -10564,15 +10689,27 @@ function computeBuyHistoryPivotData(){
 
   for(var i = 0; i < state.mutasiData.length; i++){
     var r = state.mutasiData[i];
-    if(!isMutasiPurchaseRow(r)) continue;
-    if(yv !== "all" && String(r.tahun) !== yv) continue;
-    var hpp = r.qtyIn > 0 ? (r.nilaiIn / r.qtyIn) : 0;
-    if(hpp <= 0) continue;
-
-    var nm = (r.namaBarang || r.kodeBarang || "(Tanpa Nama)").trim();
+    if(isMutasiSaldoAwalRow(r)) continue;
+    var qInB = parseNum(r.qtyIn);
+    var nInB = parseNum(r.nilaiIn);
+    if(qInB <= 0 || nInB <= 0) continue;
     var nb = (r.noBukti || "").trim();
     var nbU = nb.toUpperCase();
-    var sup = supMap[nbU] || cleanVendorNameICM("", nb);
+    if(!nbU || nbU.indexOf("RS-") === 0 || nbU.indexOf("RS/") === 0) continue;
+    var isPur = isMutasiPurchaseRow(r) || (
+      classifyMutasiBukti(nbU, true) !== "Produksi" &&
+      classifyMutasiBukti(nbU, true) !== "Potongan UPVC" &&
+      nbU.indexOf("INJ") !== 0 &&
+      nbU.indexOf("INB") !== 0 &&
+      nbU.indexOf("INR") !== 0
+    );
+    if(!isPur) continue;
+    if(yv !== "all" && String(r.tahun) !== yv) continue;
+    var hpp = nInB / qInB;
+    if(hpp <= 0 || !isFinite(hpp)) continue;
+
+    var nm = (r.namaBarang || r.kodeBarang || "(Tanpa Nama)").trim();
+    var sup = supMap[nbU] || cleanVendorNameICM(r.keterangan || "", nb);
     if(sup === "(Tanpa Nama Vendor)") sup = "-";
 
     if(itF !== "all" && nm !== itF) continue;
@@ -10595,8 +10732,8 @@ function computeBuyHistoryPivotData(){
       io.rowsMap[rk] = { noBukti: nb, supplier: sup, tanggal: r.tanggal, bulan: m, qty: 0, nilai: 0, hppSum: 0, hppCnt: 0 };
     }
     var ro = io.rowsMap[rk];
-    ro.qty += r.qtyIn;
-    ro.nilai += r.nilaiIn;
+    ro.qty += qInB;
+    ro.nilai += nInB;
     ro.hppSum += hpp;
     ro.hppCnt++;
     if(ro.supplier === "-" && sup !== "-") ro.supplier = sup;
@@ -20300,7 +20437,7 @@ function renderHPP(){
   html += '<th class="num">Grand Total</th></tr></thead><tbody>';
 
   if(slice.length === 0){
-    html += '<tr><td colspan="' + (activeMonths.length + 4) + '" class="empty">Tidak ada data barang masuk untuk filter ini.</td></tr>';
+    html += '<tr><td colspan="' + (activeMonths.length + 4) + '" class="empty">Tidak ada data barang masuk untuk filter ini. Coba ubah <strong>Filter Bukti</strong> ke <strong>Semua Kategori</strong> atau <strong>Tahun</strong> ke <strong>Semua Tahun</strong>.</td></tr>';
   } else {
     for(var ri = 0; ri < slice.length; ri++){
       var fr = slice[ri];
@@ -25127,7 +25264,7 @@ function renderARListFromKartu(){
     var ckName = catSequence[csIdx];
     var isRelC = (ckName === "Pihak Berelasi");
     var rom = (csIdx === 0 ? "I. " : "II. ");
-    html += '<tr><td><span class="badge ' + (isRelC ? 'b-purple' : 'b-blue') + '">' + rom + (isRelC ? 'Pihak Berelasi (11 Afiliasi)' : 'Pihak Ketiga') + '</span></td>' +
+    html += '<tr><td><span class="badge ' + (isRelC ? 'b-purple' : 'b-blue') + '">' + rom + (isRelC ? 'Pihak Berelasi (12 Afiliasi)' : 'Pihak Ketiga') + '</span></td>' +
       '<td class="num">' + fmtNum(isRelC ? cntRelC : cntThirdC, 0) + '</td>' +
       '<td class="num">' + fmtNum(isRelC ? cntRelInv : cntThirdInv, 0) + '</td>' +
       '<td class="num"><strong>' + fmtNum(isRelC ? totRel : totThird, 2) + '</strong></td>' +
@@ -25223,7 +25360,7 @@ function renderARListFromKartu(){
       var gObj = renderGroupedCat(byCatMap[cNm], cNm);
       grandSum += gObj.sum; grandCust += gObj.custCnt; grandInv += gObj.invCnt;
       var romLbl = (secNo === 1 ? "I. " : "II. ");
-      secHtml += '<tr class="' + (isRel ? 'arap-sec-rel' : 'arap-sec-3') + '"><td colspan="6">' + romLbl + 'PIUTANG DAGANG &mdash; ' + (isRel ? 'PIHAK BERELASI / 11 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(gObj.custCnt, 0) + (isRel ? ' PT' : ' Customer') + ' &bull; ' + fmtNum(gObj.invCnt, 0) + ' Invoice/SA)</td></tr>' +
+      secHtml += '<tr class="' + (isRel ? 'arap-sec-rel' : 'arap-sec-3') + '"><td colspan="6">' + romLbl + 'PIUTANG DAGANG &mdash; ' + (isRel ? 'PIHAK BERELASI / 12 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(gObj.custCnt, 0) + (isRel ? ' PT' : ' Customer') + ' &bull; ' + fmtNum(gObj.invCnt, 0) + ' Invoice/SA)</td></tr>' +
         (gObj.html || '<tr><td colspan="6" class="ctr" style="color:var(--muted);padding:14px;">Tidak ada piutang ' + escHtml(cNm) + '.</td></tr>') +
         '<tr class="' + (isRel ? 'arap-cat-sub-rel' : 'arap-cat-sub-3') + '"><td colspan="5">SUBTOTAL PIUTANG ' + cNm.toUpperCase() + ' (' + fmtNum(gObj.custCnt, 0) + ' Customer &bull; ' + fmtNum(gObj.invCnt, 0) + ' Baris)</td><td class="num">' + fmtNum(gObj.sum, 2) + '</td></tr>';
     }
@@ -25256,7 +25393,7 @@ function renderARListFromKartu(){
     var isRel2 = (cNm2 === "Pihak Berelasi");
     var list2 = byCatMap[cNm2];
     var rom2 = (sNo2 === 1 ? "I. " : "II. ");
-    html += '<tr class="' + (isRel2 ? 'arap-sec-rel' : 'arap-sec-3') + '"><td colspan="10">' + rom2 + 'PIUTANG DAGANG &mdash; ' + (isRel2 ? 'PIHAK BERELASI / 11 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(list2.length, 0) + (isRel2 ? ' PT' : ' Customer') + ')</td></tr>';
+    html += '<tr class="' + (isRel2 ? 'arap-sec-rel' : 'arap-sec-3') + '"><td colspan="10">' + rom2 + 'PIUTANG DAGANG &mdash; ' + (isRel2 ? 'PIHAK BERELASI / 12 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(list2.length, 0) + (isRel2 ? ' PT' : ' Customer') + ')</td></tr>';
 
     var sSA = 0, sMut = 0, sKA = 0, sLP = 0;
     if(list2.length === 0){
@@ -26299,7 +26436,7 @@ function renderAPListFromKartu(){
     var ckName = catSequence[csIdx];
     var isRelC = (ckName === "Pihak Berelasi");
     var rom = (csIdx === 0 ? "I. " : "II. ");
-    html += '<tr><td><span class="badge ' + (isRelC ? 'b-purple' : 'b-blue') + '">' + rom + (isRelC ? 'Pihak Berelasi (11 Afiliasi)' : 'Pihak Ketiga') + '</span></td>' +
+    html += '<tr><td><span class="badge ' + (isRelC ? 'b-purple' : 'b-blue') + '">' + rom + (isRelC ? 'Pihak Berelasi (12 Afiliasi)' : 'Pihak Ketiga') + '</span></td>' +
       '<td class="num">' + fmtNum(isRelC ? cntRelS : cntThirdS, 0) + '</td>' +
       '<td class="num">' + fmtNum(isRelC ? cntRelInv : cntThirdInv, 0) + '</td>' +
       '<td class="num"><strong>' + fmtNum(isRelC ? totRel : totThird, 2) + '</strong></td>' +
@@ -26400,7 +26537,7 @@ function renderAPListFromKartu(){
       var gObj = renderGroupedCatAP(byCatMap[cNm], cNm);
       grandSum += gObj.sum; grandSup += gObj.supCnt; grandInv += gObj.invCnt;
       var romLbl = (secNo === 1 ? "I. " : "II. ");
-      secHtml += '<tr class="' + (isRel ? 'arap-sec-rel' : 'arap-sec-ap3') + '"><td colspan="6">' + romLbl + 'HUTANG DAGANG &mdash; ' + (isRel ? 'PIHAK BERELASI / 11 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(gObj.supCnt, 0) + (isRel ? ' PT' : ' Supplier') + ' &bull; ' + fmtNum(gObj.invCnt, 0) + ' Faktur/SA)</td></tr>' +
+      secHtml += '<tr class="' + (isRel ? 'arap-sec-rel' : 'arap-sec-ap3') + '"><td colspan="6">' + romLbl + 'HUTANG DAGANG &mdash; ' + (isRel ? 'PIHAK BERELASI / 12 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(gObj.supCnt, 0) + (isRel ? ' PT' : ' Supplier') + ' &bull; ' + fmtNum(gObj.invCnt, 0) + ' Faktur/SA)</td></tr>' +
         (gObj.html || '<tr><td colspan="6" class="ctr" style="color:var(--muted);padding:14px;">Tidak ada hutang ' + escHtml(cNm) + '.</td></tr>') +
         '<tr class="' + (isRel ? 'arap-cat-sub-rel' : 'arap-cat-sub-3') + '"><td colspan="5">SUBTOTAL HUTANG ' + cNm.toUpperCase() + ' (' + fmtNum(gObj.supCnt, 0) + ' Supplier &bull; ' + fmtNum(gObj.invCnt, 0) + ' Baris)</td><td class="num">' + fmtNum(gObj.sum, 2) + '</td></tr>';
     }
@@ -26432,7 +26569,7 @@ function renderAPListFromKartu(){
     var isRel2 = (cNm2 === "Pihak Berelasi");
     var list2 = byCatMap[cNm2];
     var rom2 = (sNo2 === 1 ? "I. " : "II. ");
-    html += '<tr class="' + (isRel2 ? 'arap-sec-rel' : 'arap-sec-ap3') + '"><td colspan="10">' + rom2 + 'HUTANG DAGANG &mdash; ' + (isRel2 ? 'PIHAK BERELASI / 11 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(list2.length, 0) + (isRel2 ? ' PT' : ' Supplier') + ')</td></tr>';
+    html += '<tr class="' + (isRel2 ? 'arap-sec-rel' : 'arap-sec-ap3') + '"><td colspan="10">' + rom2 + 'HUTANG DAGANG &mdash; ' + (isRel2 ? 'PIHAK BERELASI / 12 AFILIASI' : 'PIHAK KETIGA') + ' (' + fmtNum(list2.length, 0) + (isRel2 ? ' PT' : ' Supplier') + ')</td></tr>';
 
     var sSA = 0, sMut = 0, sKA = 0, sLP = 0;
     if(list2.length === 0){
