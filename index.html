@@ -13809,7 +13809,9 @@ function computeKroscekKSVsMutasiForSingleItem(itemFilterVal, gdgF, dateFrom, da
   };
 }
 
-function computeKroscekKSVsMutasiData(){
+function computeKroscekKSVsMutasiData(opts){
+  opts = opts || {};
+  var isExportAll = !!opts.exportAll;
   var gdgF  = document.getElementById("ksmut-gdg") ? document.getElementById("ksmut-gdg").value : "all";
   var itemF = document.getElementById("ksmut-item") ? document.getElementById("ksmut-item").value : "all";
   var dateFrom = document.getElementById("ksmut-date-from") ? String(document.getElementById("ksmut-date-from").value || "").trim() : "";
@@ -13831,7 +13833,7 @@ function computeKroscekKSVsMutasiData(){
   }
 
   var custByBukti = {};
-  if(itemF && itemF !== "all"){
+  if((itemF && itemF !== "all") || isExportAll){
     if(state.salesData && state.salesData.length){
       for(var sI = 0; sI < state.salesData.length; sI++){
         var sR = state.salesData[sI];
@@ -13942,7 +13944,7 @@ function computeKroscekKSVsMutasiData(){
       if(ia && ib && ia.hasDiff !== ib.hasDiff) return ia.hasDiff ? -1 : 1;
       return ((ia && ia.namaBarang) || ka).indexOf ? ((ia && ia.namaBarang) || ka).localeCompare((ib && ib.namaBarang) || kb) : 0;
     });
-    var maxItemBlocks = 25;
+    var maxItemBlocks = isExportAll ? keysToRun.length : 25;
     for(var kt = 0; kt < keysToRun.length; kt++){
       if(itemTables.length >= maxItemBlocks) break;
       var kKeyCur = keysToRun[kt];
@@ -14058,7 +14060,7 @@ function renderKroscekKSVsMutasi(){
   var itemNmEl  = document.getElementById("ksmut-active-item-name");
   var itemSubEl = document.getElementById("ksmut-active-item-sub");
   var curItemSel = document.getElementById("ksmut-item") ? document.getElementById("ksmut-item").value : "all";
-  if(!kpiEl || !tbl) return;
+  if(!tbl) return;
 
   var ksSrc = getEffectiveKSTxSource();
   var selItemEl = document.getElementById("ksmut-item");
@@ -14067,7 +14069,7 @@ function renderKroscekKSVsMutasi(){
   }
 
   if(ksSrc.length === 0 && state.mutasiData.length === 0){
-    kpiEl.innerHTML = "";
+    if(kpiEl) kpiEl.innerHTML = "";
     if(itemNmEl) itemNmEl.textContent = "BELUM ADA DATA";
     if(itemSubEl) itemSubEl.textContent = "";
     var _sb0 = document.getElementById("ksmut-code-summary-box"); if(_sb0) _sb0.innerHTML = "";
@@ -14136,7 +14138,7 @@ function renderKroscekKSVsMutasi(){
       : (fmtNum(res.rows.length, 0) + " baris • Kartu Stock: " + fmtNum(res.ksTotal, 0) + " | Mutasi: " + fmtNum(res.mutTotal, 0));
   }
 
-  kpiEl.innerHTML =
+  if(kpiEl) kpiEl.innerHTML =
     '<div class="kpi hl-blue"><div class="kpi-lbl">Transaksi Cocok</div><div class="kpi-val blue">' + fmtNum(res.matchedCnt - res.qtyDiffCnt, 0) + ' trx</div><div class="kpi-sub">KS: ' + fmtNum(res.ksTotal, 0) + ' baris &bull; Mutasi: ' + fmtNum(res.mutTotal, 0) + ' baris</div></div>' +
     '<div class="kpi ' + (res.qtyDiffCnt > 0 ? 'hl-red' : 'hl-green') + '"><div class="kpi-lbl">Selisih Qty (KS &ne; Mutasi)</div><div class="kpi-val ' + (res.qtyDiffCnt > 0 ? 'red' : 'green') + '">' + fmtNum(res.qtyDiffCnt, 0) + ' trx</div><div class="kpi-sub">No. Bukti cocok tapi Qty berbeda</div></div>' +
     '<div class="kpi ' + (res.ksOnlyCnt > 0 ? 'hl-red' : 'hl-green') + '"><div class="kpi-lbl">Hanya di Kartu Stock</div><div class="kpi-val ' + (res.ksOnlyCnt > 0 ? 'red' : 'green') + '">' + fmtNum(res.ksOnlyCnt, 0) + ' trx</div><div class="kpi-sub">Belum tercatat di Mutasi Persediaan</div></div>' +
@@ -14326,7 +14328,7 @@ window.handleKSMutUploadFile = async function(ev){
 };
 
 window.exportKroscekKSVsMutasiExcel = async function(){
-  var res = computeKroscekKSVsMutasiData();
+  var res = computeKroscekKSVsMutasiData({ exportAll: true });
   if(res.rows.length === 0 && (!res.itemSummary || res.itemSummary.length === 0)){
     showToast("Belum ada data Kroscek Kartu Stock vs Mutasi untuk diexport.", "err");
     return;
